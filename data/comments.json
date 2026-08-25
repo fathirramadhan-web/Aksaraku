@@ -1,0 +1,36 @@
+[
+  {
+    "id": "82bb4ce2-6ce8-4d78-b2f2-a093bdc70014",
+    "poemId": "743a323d-ec28-4d10-b801-0431dba0c1cd",
+    "author": "Siti",
+    "body": "Indah sekali",
+    "createdAt": "2026-08-24T00:35:41.069Z",
+    "approved": true
+  },
+  {
+    "id": "9a11c302-95d2-473d-a2ca-5bd4762eeaff",
+    "poemId": "743a323d-ec28-4d10-b801-0431dba0c1cd",
+    "author": "dsds",
+    "body": "dssdsd",
+    "createdAt": "2026-08-24T00:54:30.658Z",
+    "approved": true
+  },
+  {
+    "id": "7ae9bc27-afdd-4c86-bf5e-b244d7f04fb3",
+    "poemId": "743a323d-ec28-4d10-b801-0431dba0c1cd",
+    "author": "Pembaca Baru",
+    "authorId": "649af2c3-30aa-4efd-83f7-a6c7adcee382",
+    "body": "Sangat menyentuh",
+    "createdAt": "2026-08-24T01:21:12.163Z",
+    "approved": true
+  },
+  {
+    "id": "0eb49c69-ac8a-4036-bf7b-15c2632c2dd6",
+    "poemId": "743a323d-ec28-4d10-b801-0431dba0c1cd",
+    "author": "Pembaca Baru",
+    "authorId": "649af2c3-30aa-4efd-83f7-a6c7adcee382",
+    "body": "Uji production",
+    "createdAt": "2026-08-24T01:36:05.564Z",
+    "approved": true
+  }
+]

@@ -1,0 +1,15 @@
+import { NextResponse } from 'next/server';
+import { getSession } from '@/lib/auth';
+
+export const runtime = 'nodejs';
+
+export async function GET() {
+  const s = await getSession();
+  if (!s) return NextResponse.json({ loggedIn: false });
+  return NextResponse.json({
+    loggedIn: true,
+    role: s.role,
+    name: s.name,
+    isAdmin: s.role === 'admin',
+  });
+}

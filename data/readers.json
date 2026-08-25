@@ -1,0 +1,10 @@
+[
+  {
+    "id": "649af2c3-30aa-4efd-83f7-a6c7adcee382",
+    "createdAt": "2026-08-24T01:21:10.244Z",
+    "name": "Pembaca Baru",
+    "username": "pembaca1",
+    "salt": "a72d96a047d6c66f7a3298407b66a7bf",
+    "hash": "e8dcd62571feb72eb2b67d5875d8033728c0b82daa179bb2774efe8d7d292cd0f6dbb1ebb11db38312e5c0ff67cbc64b8896d0b025a7986251cfcf717c230c61"
+  }
+]
