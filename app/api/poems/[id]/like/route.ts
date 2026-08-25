@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getSession } from '@/lib/auth';
 import { supabaseConfigured } from '@/lib/store';
+import { rateLimit, clientIp } from '@/lib/rate-limit';
+import { sameOrigin } from '@/lib/csrf';
 
 // Endpoint like. Butuh sesi; satu pembaca hanya bisa like sekali per sajak.
 export const runtime = 'nodejs';
@@ -16,6 +18,13 @@ export async function POST(
   req: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
+  if (!sameOrigin(req)) {
+    return NextResponse.json({ error: 'Origin tidak valid' }, { status: 403 });
+  }
+  const rl = rateLimit(`like:${clientIp(req)}`, 30, 60_000);
+  if (!rl.ok) {
+    return NextResponse.json({ error: 'Terlalu sering' }, { status: 429 });
+  }
   const session = await getSession();
   if (!session) {
     return NextResponse.json({ error: 'Masuk dulu untuk memberi suka' }, { status: 401 });
