@@ -34,5 +34,11 @@ export async function POST(req: NextRequest) {
     tags: parseTags(raw.tags),
     published: raw.published !== false,
   });
+  // Beri tahu pelanggan newsletter (fire-and-forget, tidak menggagalkan publikasi).
+  if (poem.published) {
+    import('@/lib/newsletter')
+      .then((m) => m.notifyNewPoem(poem))
+      .catch(() => {});
+  }
   return NextResponse.json(poem, { status: 201 });
 }

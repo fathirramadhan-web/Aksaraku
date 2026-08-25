@@ -3,6 +3,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { getSettings } from '@/lib/store';
 import { getSession } from '@/lib/auth';
+import ReadingPrefs from '@/components/ReadingPrefs';
+import NewsletterForm from '@/components/NewsletterForm';
 
 export async function generateMetadata(): Promise<Metadata> {
   const s = await getSettings();
@@ -43,6 +45,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <header className="site-header">
           <Link href="/" className="brand">{s.siteName}</Link>
           <nav>
+            <ReadingPrefs />
             {session?.role === 'admin' ? (
               <>
                 <span className="nav-user">{session.name}</span>
@@ -63,6 +66,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         </header>
         <main className="container">{children}</main>
         <footer className="site-footer">
+          <NewsletterForm />
           <span>
             &copy; {new Date().getFullYear()} {s.siteName}. {s.tagline}.
           </span>

@@ -3,8 +3,28 @@
   --fg: #1a1a1a;
   --muted: #6b6b6b;
   --border: #e6e6e6;
+  --card: #fafafa;
+  --soft: #f2f2f2;
   --max: 100%;
   --pad-x: clamp(20px, 4vw, 56px);
+  --read-font-scale: 1;
+}
+/* Mode baca */
+html[data-theme='sepia'] {
+  --bg: #f4ecd8;
+  --fg: #3b3226;
+  --muted: #7d715c;
+  --border: #ddd0b0;
+  --card: #efe5cd;
+  --soft: #e8dcc0;
+}
+html[data-theme='gelap'] {
+  --bg: #121212;
+  --fg: #e8e8e8;
+  --muted: #9a9a9a;
+  --border: #2c2c2c;
+  --card: #1b1b1b;
+  --soft: #232323;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; padding: 0; }
@@ -34,16 +54,16 @@ a { color: inherit; text-decoration: none; }
   margin-top: 10px; font-size: 13px; color: var(--muted);
   display: flex; gap: 12px; flex-wrap: wrap; align-items: center;
 }
-.tag { background: #f2f2f2; border-radius: 999px; padding: 2px 10px; font-size: 12px; color: #444; }
+.tag { background: var(--soft); border-radius: 999px; padding: 2px 10px; font-size: 12px; color: #444; }
 .search { display: flex; gap: 8px; margin-bottom: 16px; }
 .search input { flex: 1; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 15px; }
 button { cursor: pointer; font: inherit; }
 .search button, .btn { background: var(--fg); color: #fff; border: none; padding: 10px 16px; border-radius: 8px; font-size: 14px; }
-.btn-secondary { background: #f2f2f2; color: #222; }
-.poem-detail h1 { font-family: Georgia, serif; font-size: 34px; margin: 0 0 8px; }
-.poem-body { white-space: pre-wrap; font-family: Georgia, serif; font-size: 19px; line-height: 1.9; margin: 24px 0; }
+.btn-secondary { background: var(--soft); color: #222; }
+.poem-detail h1 { font-family: Georgia, serif; font-size: calc(34px * var(--read-font-scale)); margin: 0 0 8px; }
+.poem-body { white-space: pre-wrap; font-family: Georgia, serif; font-size: calc(19px * var(--read-font-scale)); line-height: 1.9; margin: 24px 0; }
 .like-btn {
-  background: #f2f2f2; color: #222; border: 1px solid var(--border);
+  background: var(--soft); color: #222; border: 1px solid var(--border);
   padding: 8px 14px; border-radius: 999px; font-size: 14px;
   cursor: pointer; display: inline-block;
 }
@@ -56,7 +76,7 @@ button { cursor: pointer; font: inherit; }
 }
 .pill-btn {
   display: inline-flex; align-items: center; gap: 7px;
-  background: #f2f2f2; color: #222; border: 1px solid var(--border);
+  background: var(--soft); color: #222; border: 1px solid var(--border);
   padding: 8px 14px; border-radius: 999px; font-size: 14px; cursor: pointer;
 }
 .pill-btn:hover { background: #e9e9e9; }
@@ -75,7 +95,7 @@ button { cursor: pointer; font: inherit; }
 .comment-form textarea { min-height: 80px; resize: vertical; }
 .admin-form {
   display: flex; flex-direction: column; gap: 12px; margin-bottom: 32px;
-  background: #fafafa; padding: 20px; border: 1px solid var(--border); border-radius: 12px;
+  background: var(--card); padding: 20px; border: 1px solid var(--border); border-radius: 12px;
 }
 .admin-form label { font-size: 13px; color: var(--muted); display: flex; flex-direction: column; gap: 6px; }
 .admin-list { display: flex; flex-direction: column; gap: 10px; }
@@ -92,7 +112,7 @@ button { cursor: pointer; font: inherit; }
 /* Admin */
 .page-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
 .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 28px; }
-.stat-card { border: 1px solid var(--border); border-radius: 12px; padding: 18px; background: #fafafa; }
+.stat-card { border: 1px solid var(--border); border-radius: 12px; padding: 18px; background: var(--card); }
 .stat-num { font-size: 30px; font-weight: 700; font-family: Georgia, serif; }
 .stat-label { font-size: 13px; color: var(--muted); }
 .dash-section { margin-bottom: 24px; }
@@ -123,7 +143,7 @@ button { cursor: pointer; font: inherit; }
 /* Gerbang baca */
 .gate .locked {
   border: 1px solid var(--border); border-radius: 12px;
-  padding: 24px; margin-top: 16px; background: #fafafa;
+  padding: 24px; margin-top: 16px; background: var(--card);
 }
 .gate .locked p { margin-top: 0; }
 
@@ -163,7 +183,7 @@ button { cursor: pointer; font: inherit; }
   padding: 16px 4px; font: inherit; color: inherit; text-align: left; cursor: pointer;
   transition: padding-left .25s ease, background .25s ease;
 }
-.feat-row:hover { padding-left: 14px; background: #fafafa; }
+.feat-row:hover { padding-left: 14px; background: var(--card); }
 .feat-row .arrow { color: var(--muted); }
 .about-teaser { border-top: 1px solid var(--border); padding-top: 30px; padding-bottom: 20px; }
 .about-teaser h2 { font-family: Georgia, serif; }
@@ -206,7 +226,7 @@ button { cursor: pointer; font: inherit; }
 .rich-plus {
   position: absolute; left: -46px; top: 6px;
   width: 32px; height: 32px; border-radius: 50%;
-  border: none; background: #f2f2f2; color: #333;
+  border: none; background: var(--soft); color: #333;
   font-size: 20px; line-height: 1; cursor: pointer;
 }
 .rich-plus:hover { background: #e5e5e5; }
@@ -515,3 +535,38 @@ form { margin: 0; }
   padding: 10px 16px; border-radius: 8px; font-size: 14px; cursor: pointer;
 }
 .btn-danger:hover { background: #991b1b; }
+
+/* Mode baca: tombol & panel */
+.read-prefs { position: relative; }
+.read-prefs-panel {
+  position: absolute; right: 0; top: calc(100% + 8px); z-index: 60;
+  background: var(--card); color: var(--fg);
+  border: 1px solid var(--border); border-radius: 12px;
+  box-shadow: 0 14px 40px rgba(0,0,0,.16);
+  padding: 14px; width: 230px; display: flex; flex-direction: column; gap: 12px;
+}
+.rp-row { display: flex; flex-direction: column; gap: 6px; }
+.rp-label { font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+.rp-themes { display: flex; gap: 6px; }
+.rp-theme-btn {
+  flex: 1; border: 1px solid var(--border); background: none; color: var(--fg);
+  border-radius: 8px; padding: 6px 4px; font-size: 13px; cursor: pointer;
+}
+.rp-theme-btn.active { border-color: var(--fg); font-weight: 600; }
+.rp-font { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 13px; }
+.rp-font button {
+  border: 1px solid var(--border); background: var(--soft); color: var(--fg);
+  border-radius: 8px; padding: 5px 10px; font-size: 13px; cursor: pointer;
+}
+html[data-theme='gelap'] .bg-word, html[data-theme='gelap'] .float-word { color: rgba(255,255,255,.05); }
+html[data-theme='gelap'] .rich-editor img.img-selected { outline-color: rgba(255,255,255,.7); }
+
+/* Newsletter footer */
+.newsletter { margin-bottom: 18px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+.nl-title { font-family: Georgia, serif; font-size: 17px; margin: 0 0 10px; }
+.nl-form { display: flex; gap: 8px; max-width: 420px; flex-wrap: wrap; }
+.nl-form input {
+  flex: 1; min-width: 200px; padding: 10px 12px;
+  border: 1px solid var(--border); border-radius: 8px; font: inherit;
+  background: var(--bg); color: var(--fg);
+}
