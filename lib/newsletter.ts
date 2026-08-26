@@ -77,11 +77,11 @@ export async function subscribe(emailRaw: string): Promise<Subscriber | null> {
 export async function unsubscribe(token: string): Promise<boolean> {
   if (supabaseReady()) {
     const s = await sb();
-    const { error } = await s
+    const { error, count } = await s
       .from('newsletter_subscribers')
-      .delete()
+      .delete({ count: 'exact' })
       .eq('token', token);
-    return !error;
+    return !error && (count ?? 0) > 0;
   }
   const list = await readLocal();
   const next = list.filter((x) => x.token !== token);
