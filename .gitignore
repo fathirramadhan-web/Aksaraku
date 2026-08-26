@@ -7,3 +7,5 @@ node_modules/
 # k6 binary hasil unduhan manual (jangan di-commit)
 k6.exe
 *.zip
+
+.vercel
