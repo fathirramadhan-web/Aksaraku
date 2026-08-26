@@ -4,4 +4,6 @@ node_modules/
 .env.local
 .env*.local
 
-tests/
+# k6 binary hasil unduhan manual (jangan di-commit)
+k6.exe
+*.zip
